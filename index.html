@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./source/style.css" />
+    <title>Список дел</title>
+  </head>
+
+  <body>
+    <main class="app">
+      <section class="controls">
+        <form class="form form_create" id="formCreateCategory">
+          <div class="form_field">
+            <label class="form_label" for="newCategory">Создайте категорию</label>
+            <input
+              class="input"
+              type="text"
+              placeholder="Покупки"
+              id="newCategory"
+            />
+            <span id="newCategoryError" class="form_error"></span>
+          </div>
+          <button
+            class="btn btn_primary"
+            type="submit"
+            id="btnCreateCategory"
+            disabled
+          >
+            Создать
+          </button>
+        </form>
+
+        <form class="form form_category" id="formAddTask">
+          <div class="form_field">
+            <label class="form_label" for="selectCategory">Выберите категорию</label>
+            <select class="select" name="selectCategory" id="selectCategory">
+              <option value="" disabled selected>Выберите категорию</option>
+            </select>
+          </div>
+          <div class="form_field">
+            <label class="form_label" for="newTask">Опишите задачу</label>
+            <input
+              class="input"
+              type="text"
+              placeholder="Задачу"
+              id="newTask"
+            />
+            <span id="newTaskError" class="form_error"></span>
+          </div>
+          <button
+            class="btn btn_primary"
+            type="submit"
+            id="btnCreateTask"
+            disabled
+          >
+            Создать
+          </button>
+        </form>
+
+        <form class="form form_remove" id="formRemoveCategory">
+          <div class="form_field">
+            <label class="form_label" for="deleteCategory">Удалить категорию</label>
+            <select class="select" name="deleteCategory" id="deleteCategory">
+              <option value="" disabled selected>Выберите категорию</option>
+            </select>
+          </div>
+          <button
+            class="btn btn_remove"
+            type="submit"
+            id="btnDeleteCategory"
+            disabled
+          >
+            Удалить
+          </button>
+        </form>
+      </section>
+
+      <h1 class="app_title">Список дел</h1>
+
+      <section class="category_list" id="categoryList"></section>
+
+      <!-- Баннер ошибок -->
+      <div id="errorBanner" hidden class="form_error"></div>
+
+      <!-- Модалка подтверждения -->
+      <div id="confirmModal" hidden tabindex="-1" aria-modal="true" role="dialog">
+        <div>
+          <p id="confirmMessage"></p>
+          <button id="confirmYes" class="btn btn_primary">Да</button>
+          <button id="confirmNo" class="btn btn_remove">Нет</button>
+        </div>
+      </div>
+
+      <!-- Кнопка полного сброса -->
+      <button id="wipeAll" class="btn btn_remove" style="margin-top:16px">Сбросить всё</button>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

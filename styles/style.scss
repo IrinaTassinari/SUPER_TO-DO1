@@ -1,0 +1,246 @@
+//миксин - набор свойств, который можно применить к элементу. Используется когда точно знаете что определнный набор свойств будет использван неоднократно. Используется через @include
+$primary-color: #008b8b;
+$secondary-color: white;
+$background: #483d8b;
+
+// Tokens per spec
+$clr-bg: #3f3370;
+$clr-card: #057d7b;
+$clr-text: #ffffff;
+$clr-muted: rgba(#ffffff, 0.7);
+$clr-accent: #19b8b0;
+$radius-xl: 16px;
+$shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+@mixin basic-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: $clr-bg;
+  color: $clr-text;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+}
+
+.app__title {
+  text-align: center;
+  margin: 24px 0 16px;
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+  
+}
+
+@media (min-width: 768px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .controls {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.form {
+  background: transparent;
+}
+
+.form__label {
+  display: block;
+  margin: 0 0 6px;
+  color: $clr-muted;
+  font-size: 14px;
+}
+.form__error {
+  min-height: 18px;
+  color: #ffd1d1;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: $radius-xl;
+  border: 0;
+  cursor: pointer;
+  box-shadow: $shadow;
+  transition: transform 0.06s ease, opacity 0.2s ease;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: $clr-accent;
+  color: #002b2b;
+}
+.btn--ghost {
+  background: transparent;
+  color: $clr-text;
+  box-shadow: none;
+  border: 1px solid rgba(#fff, 0.3);
+}
+.btn--danger {
+  background: #f05252;
+  color: #fff;
+}
+
+.input,
+.select {
+  width: 100%;
+  height: 40px;
+  border-radius: $radius-xl;
+  border: 0;
+  padding: 0 12px;
+  background: rgba(#000, 0.15);
+  color: $clr-text;
+}
+
+.select {
+  appearance: none;
+  background-image: url("../icons/down-white.svg");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+
+.category-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 12px;
+}
+
+.category {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: rgba(#000, 0.08);
+}
+
+.category__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: $clr-card;
+  color: $clr-text;
+  padding: 14px 16px;
+}
+
+.category__title {
+  font-weight: 700;
+}
+.category__actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.category__body {
+  background: rgba(#000, 0.15);
+  padding: 0;
+  max-height: 800px;
+  transition: max-height 0.25s ease;
+}
+.category__body[hidden] {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+}
+.task {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: rgba(#000, 0.08);
+  border-radius: 8px;
+}
+.task + .task {
+  margin-top: 6px;
+}
+.task__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task--done .task__title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.task__actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 16px;
+}
+.modal__dialog {
+  width: 100%;
+  max-width: 420px;
+  background: $clr-card;
+  color: $clr-text;
+  border-radius: $radius-xl;
+  padding: 16px;
+  box-shadow: $shadow;
+}
+.modal__actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: #7a1d1d;
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: $shadow;
+}
